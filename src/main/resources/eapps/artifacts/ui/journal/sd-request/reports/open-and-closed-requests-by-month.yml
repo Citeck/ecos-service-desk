@@ -35,6 +35,10 @@ columns:
       ru: Номер заявки
       en: Request number
     type: NUMBER
+    formatter:
+      type: number
+      config:
+        thousandSeparator: ''
   - id: client
     name:
       ru: Заказчик

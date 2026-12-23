@@ -11,6 +11,10 @@ columns:
       ru: Номер
       en: Number
     type: NUMBER
+    formatter:
+      type: number
+      config:
+        thousandSeparator: ''
   - id: letterTopic
     name:
       ru: Тема
