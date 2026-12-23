@@ -426,7 +426,7 @@
         },
         "key": "resolution",
         "validate": {
-          "custom": "if (value === \"knownError\" && (data.linksInfo.links === null && (data.linksInfo.associatedWith === null || data.linksInfo.associatedWith.indexOf(\"ept-issue\") === -1))) {\n  valid = \"resolution_links_validation\";\n}"
+          "custom": "if (value === \"knownError\" && (data.linksInfo.links === null && (data.linksInfo.associatedWith === null || !data.linksInfo.associatedWith.some(function (assoc) {\n  var ref = typeof assoc === \"string\" ? assoc : (assoc && assoc.id);\n  return ref && ref.indexOf(\"emodel/ept-issue@\") === 0;\n})))) {\n  valid = \"resolution_links_validation\";\n}"
         },
         "clearOnHide": false,
         "dataSrc": "values",
@@ -645,7 +645,7 @@
                     "id": "{{recordId}}",
                     "attributes": {
                       "links": "webLinks",
-                      "associatedWith": "assoc:associatedWith[]._type.id"
+                      "associatedWith": "assoc:associatedWith[]{id:?id}"
                     }
                   }
                 },

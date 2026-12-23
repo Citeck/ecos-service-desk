@@ -37,7 +37,7 @@
         },
         "key": "_ECM_resolution",
         "validate": {
-          "custom": "if (value === \"knownError\" && (data.parentInfo.links === null && (data.parentInfo.associatedWith === null || data.parentInfo.associatedWith.indexOf(\"ept-issue\") === -1))) {\n  valid = \"resolution_links_validation\";\n}",
+          "custom": "if (value === \"knownError\" && (data.parentInfo.links === null && (data.parentInfo.associatedWith === null || !data.parentInfo.associatedWith.some(function (assoc) {\n  var ref = typeof assoc === \"string\" ? assoc : (assoc && assoc.id);\n  return ref && ref.indexOf(\"emodel/ept-issue@\") === 0;\n})))) {\n  valid = \"resolution_links_validation\";\n}",
           "select": false
         },
         "clearOnHide": false,
@@ -304,7 +304,7 @@
             "id": "{{recordId}}",
             "attributes": {
               "resolution": "documentRef.resolution",
-              "associatedWith": "documentRef.assoc:associatedWith[]._type.id",
+              "associatedWith": "documentRef.assoc:associatedWith[]{id:?id}",
               "links": "documentRef.webLinks"
             }
           }
